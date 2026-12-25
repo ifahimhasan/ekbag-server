@@ -19,8 +19,8 @@ export const contacts = db.collection<Contact>('contacts');
 let indexes: Promise<unknown> | undefined;
 
 export function ensureIndexes() {
+  // Better Auth makes its own unique index on the email.
   indexes ??= Promise.all([
-    users.createIndex({ email: 1 }, { unique: true }),
     users.createIndex({ district: 1, upazila: 1, bloodGroup: 1 }),
     donationRequests.createIndex({ requesterId: 1, createdAt: -1 }),
     donationRequests.createIndex({ status: 1, donationDate: 1 }),
