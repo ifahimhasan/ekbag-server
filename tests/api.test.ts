@@ -16,7 +16,7 @@ vi.mock('../src/lib/stripe.js', () => ({
   }),
 }));
 
-const { app } = await import('../src/app.js');
+const { app } = await import('../src/api.js');
 const { client, db, users } = await import('../src/config/db.js');
 
 const ORIGIN = 'http://localhost:3000';

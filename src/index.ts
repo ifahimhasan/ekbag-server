@@ -1,5 +1,5 @@
 import express from 'express';
-import { app } from './app.js';
+import { app } from './api.js';
 import { env } from './config/env.js';
 
 // Vercel uses the default export. Everywhere else we open a port.
