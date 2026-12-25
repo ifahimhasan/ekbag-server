@@ -6,6 +6,13 @@ import { ensureIndexes } from './config/db.js';
 import { env } from './config/env.js';
 import { auth } from './lib/auth.js';
 import { errorHandler, notFound } from './middleware/error.js';
+import { assistantRoutes } from './modules/assistant/assistant.routes.js';
+import { contactRoutes } from './modules/contact/contact.routes.js';
+import { donorRoutes } from './modules/donors/donors.routes.js';
+import { fundingRoutes } from './modules/fundings/fundings.routes.js';
+import { requestRoutes } from './modules/requests/requests.routes.js';
+import { statsRoutes } from './modules/stats/stats.routes.js';
+import { userRoutes } from './modules/users/users.routes.js';
 
 export const app = express();
 
@@ -26,6 +33,14 @@ app.use(async (_req, _res, next) => {
 app.all('/api/auth/{*path}', toNodeHandler(auth));
 
 app.use(express.json({ limit: '50kb' }));
+
+app.use('/api/users', userRoutes);
+app.use('/api/donors', donorRoutes);
+app.use('/api/donation-requests', requestRoutes);
+app.use('/api/fundings', fundingRoutes);
+app.use('/api/stats', statsRoutes);
+app.use('/api/assistant', assistantRoutes);
+app.use('/api/contact', contactRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
