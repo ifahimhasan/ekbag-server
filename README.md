@@ -17,7 +17,7 @@ The API of **Ekbag**, a blood donation app for Bangladesh. "Ek bag" (এক ব�
 - Donor search by blood group, district and upazila, including the groups that match
 - Card payments with Stripe. A payment is saved only after Stripe confirms it
 - Numbers for the dashboard: donors, funds, requests per day, week and month
-- A blood donation chatbot with Gemini, and a built-in guide when Gemini is not available
+- A blood donation chatbot with Gemini. When a model is busy it moves to another one, and a built-in guide answers when none is available
 - Pages and filters on every list
 
 ## Built with
