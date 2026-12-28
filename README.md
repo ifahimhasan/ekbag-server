@@ -2,9 +2,9 @@
 
 The API of **Ekbag**, a blood donation app for Bangladesh. "Ek bag" (এক ব্যাগ) means one bag of blood.
 
-- **Live site:** ADD_YOUR_CLIENT_LINK
-- **Live API:** ADD_YOUR_SERVER_LINK
-- **Client code:** ADD_YOUR_CLIENT_REPO_LINK
+- **Live site:** https://ekbag-client.vercel.app
+- **Live API:** https://ekbag-server.vercel.app
+- **Client code:** https://github.com/ifahimhasan/ekbag-client
 
 ## What it does
 
