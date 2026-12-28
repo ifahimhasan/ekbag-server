@@ -2,7 +2,7 @@ import { toNodeHandler } from 'better-auth/node';
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
-import { ensureIndexes } from './config/db.js';
+import { connect, ensureIndexes } from './config/db.js';
 import { env } from './config/env.js';
 import { auth } from './lib/auth.js';
 import { errorHandler, notFound } from './middleware/error.js';
@@ -25,6 +25,7 @@ app.get('/', (_req, res) => {
 });
 
 app.use(async (_req, _res, next) => {
+  await connect();
   await ensureIndexes();
   next();
 });
